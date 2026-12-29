@@ -232,7 +232,10 @@ exports.spawn = function spawn(file, args, opts) {
         subprocess._closing.push(new Promise((resolve) => pipe.once('close', resolve)))
       }
 
-      let flags = binding.UV_CREATE_PIPE | binding.UV_READABLE_PIPE | binding.UV_WRITABLE_PIPE
+      let flags = binding.UV_CREATE_PIPE
+
+      if (i === 0 || i > 2) flags |= binding.UV_READABLE_PIPE
+      if (i !== 0) flags |= binding.UV_WRITABLE_PIPE
 
       if (fd === 'overlapped') flags |= binding.UV_NONBLOCK_PIPE
 
