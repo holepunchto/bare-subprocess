@@ -152,6 +152,14 @@ test('pipe', (t) => {
   pipe.on('data', (data) => t.alike(data, Buffer.from('hello'))).end('hello')
 })
 
+test('pipe stdout', (t) => {
+  t.plan(1)
+
+  const subprocess = spawn(os.execPath(), ['test/fixtures/stdout.js'])
+
+  subprocess.stdout.on('data', (data) => t.alike(data, Buffer.from('hello')))
+})
+
 test('overlapped', (t) => {
   t.plan(1)
 
